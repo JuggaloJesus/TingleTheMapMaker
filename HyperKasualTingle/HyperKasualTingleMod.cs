@@ -12,16 +12,14 @@ namespace HyperKasualTingle;
 /// Tingle the Map Seller, phase 3 (talk + map shop + memory) + v0.2.0 fog of war / story spawns + v0.3.0 Tingle's Wares store screen: Maple-style
 /// random balloon flybys; shoot him down with an arrow, talk to him, and
 /// he sells any dungeon map Link does not have for 100 rupees (PLAN.md).
-/// Sprite art: fan sheet by CuccoDominatePigs, used as-is; catalogue
-/// release needs the artist's permission (see CREDITS.txt). This is the
-/// catalogue-clean variant: no voice clip (other-game audio), engine
-/// sounds only. The private playtest build adds spliced voice clips.
+/// Sprite art: fan sheet by CuccoDominatePigs, used as-is; private
+/// playtest build, catalogue release needs the artist's permission.
 /// </summary>
 public sealed class HyperKasualTingleMod : Mod
 {
     public override string Id => "HyperKasualTingle";
     public override string Name => "Tingle the Map Seller";
-    public override Version Version => new(1, 0, 0);
+    public override Version Version => new(0, 5, 0);
     public override string Author => "Hyper Kasual Ent.";
     public override string Description =>
         "Tingle drifts over Hyrule on his balloon, Maple-style. Shoot him down with an arrow, " +
@@ -235,7 +233,7 @@ public sealed class HyperKasualTingleMod : Mod
                 () => _settings.TwoPlayerKeys, v => _settings.TwoPlayerKeys = v,
                 "Which keyboard scheme player 2 uses. Both (default) keeps the numpad and IJKL schemes live at the same time; neither clashes with the game's default keys or this mod's other controls."));
 
-        Log("Hyper Kasual Tingle 0.5.0 catalogue build (talk + Tingle's Wares + fog + story spawns + Tingle Tuner + local 2P, engine sounds) loaded");
+        Log("Hyper Kasual Tingle 0.5.0 (talk + Tingle's Wares + fog + story spawns + Tingle Tuner item + local 2P) loaded");
     }
 
     private bool Eligible(bool allowPyramid = false)
@@ -496,11 +494,11 @@ public sealed class HyperKasualTingleMod : Mod
         StartTalk(f);
     }
 
-    /// <summary>Catalogue build: the private build's spliced voice clip is
-    /// other-game audio and cannot ship, so the same moments use engine
-    /// sounds — Chime for the chant/blip dances, Warp for the farewell.</summary>
+    /// <summary>Tingle's voice: splices of a clip Travis supplied (private
+    /// playtest only — catalogue release must remove/replace, other-game
+    /// audio). False (missing file/format) just stays silent.</summary>
     private void Voice(string file, float volume = 0.9f) =>
-        Game.Sound.PlayEffect(file == "kooloo-limpah" ? SoundEffect.Warp : SoundEffect.Chime);
+        Game.Sound.PlayEffectFile(_ctx, $"Content/{file}.ogg", 0f, volume);
 
     private void ShowLines(Action after, params string[] lines)
     {
@@ -576,6 +574,7 @@ public sealed class HyperKasualTingleMod : Mod
                 "You have the look of a hero who is lost. Tingle can fix that!",
                 "Kooloo-Limpah! The wind brought Tingle, and Tingle brought maps!",
                 "Shh. Tingle was napping up there. ...Tingle forgives you.",
+                "Tingle's good looks? Drawn by the great CuccoDominatePigs! Kooloo-Limpah!",
             };
             string lastRegion = _ctx.FileData.Get("lastRegion", "");
             if (!string.IsNullOrEmpty(lastRegion) && _rng.Next(3) == 0)

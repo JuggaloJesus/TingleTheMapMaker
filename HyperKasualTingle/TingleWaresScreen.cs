@@ -318,10 +318,12 @@ internal sealed class TingleWaresScreen : ModHdScreen
         p.Round(R(lx, bodyY, lw, cardH), t.Card, 14 * S);
         p.RoundFrame(R(lx, bodyY, lw, cardH), t.InnerLine, 14 * S);
         float bob = MathF.Sin((float)p.Time * 2.2f) * 3 * S;
-        float port = Math.Min(144 * S, cardH - 34 * S);
+        float port = Math.Min(132 * S, cardH - 54 * S);
         DrawPixels(p, StandingPixels, 24, 24,
-            R(lx + (lw - port) / 2, bodyY + 8 * S + bob, port, port));
-        p.TextCentered("Tingle, map seller", lx + lw / 2, bodyY + cardH - 26 * S, t.Ink, UiTextSize.Small);
+            R(lx + (lw - port) / 2, bodyY + 6 * S + bob, port, port));
+        p.TextCentered("Tingle, map seller", lx + lw / 2, bodyY + cardH - 46 * S, t.Ink, UiTextSize.Small);
+        // In-mod credit for the fan sprite sheet (see CREDITS.txt).
+        p.TextCentered("Sprite art by CuccoDominatePigs", lx + lw / 2, bodyY + cardH - 25 * S, t.Dim, UiTextSize.Small);
 
         float sy = bodyY + cardH + 14 * S, speechH = 92 * S;
         p.Round(R(lx, sy, lw, speechH), t.Speech, 14 * S);

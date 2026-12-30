@@ -1,6 +1,8 @@
 Tingle the Map Seller — credits
 
-Code, dialogue, icon and banner art: Hyper Kasual Ent. (MIT, see LICENSE).
+Code and dialogue: Hyper Kasual Ent. (MIT, see LICENSE).
+Banner and icon: AI-generated Tingle art made for this mod's
+OBS overlay, composited over code-drawn scenery by Hyper Kasual Ent.
 
 Sprite art: CuccoDominatePigs — "A Link to the Past-style" Tingle sheet
 (Ocarina of Time / Majora's Mask customs), used as-is (chroma-keyed and
