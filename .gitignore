@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+*.tfmod
+
+# --- DO NOT COMMIT until CuccoDominatePigs' permission is in hand ---
+# Baked fan-sprite frames (the sheet's pixels, palette-indexed):
+HyperKasualTingle/ArtData.cs
+# The sheet itself and any slices/previews of it:
+*.sheet.png
+preview/
+
+# --- NEVER COMMIT: other-game voice audio (private build only) ---
+Content/
+*.ogg
+*.mp3
+*.wav

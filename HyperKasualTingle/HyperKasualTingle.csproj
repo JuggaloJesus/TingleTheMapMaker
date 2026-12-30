@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hyper Kasual Tingle: a Triforge mod (API 14.19), catalogue-clean variant.
+       References Triforge.Api.dll + Triforge.Presentation.dll (Private=false;
+       the game supplies them at runtime). Default paths point at a local
+       upstream build in this workspace; anyone else: pass
+       -p:TriforgeApiDir=<folder with the two dlls> (e.g. your Triforge
+       install / a built upstream clone), or use the official mod template
+       (dotnet new triforge-mod) which wires this up via Mod.props. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>HyperKasualTingle</AssemblyName>
+    <RootNamespace>HyperKasualTingle</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <TriforgeApiDir Condition="'$(TriforgeApiDir)' == ''">..\..\..\..\triforge-qol\.upstream-build\src\Triforge.Api\bin\Release\net9.0\</TriforgeApiDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$(MSBuildProjectDirectory)\=/_/$(MSBuildProjectName)/,$(MSBuildProjectDirectory)/=/_/$(MSBuildProjectName)/</PathMap>
+    <Deterministic>true</Deterministic>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(TriforgeApiDir)Triforge.Api.dll" Private="false" />
+    <Reference Include="$(TriforgeApiDir)Triforge.Presentation.dll" Private="false" />
+    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" PrivateAssets="all" />
+    <Using Include="Triforge.Api.Game" Alias="Game" />
+  </ItemGroup>
+</Project>

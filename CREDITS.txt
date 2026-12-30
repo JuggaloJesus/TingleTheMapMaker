@@ -1,0 +1,21 @@
+Tingle the Map Seller — credits
+
+Code, dialogue, icon and banner art: Hyper Kasual Ent. (MIT, see LICENSE).
+
+Sprite art: CuccoDominatePigs — "A Link to the Past-style" Tingle sheet
+(Ocarina of Time / Majora's Mask customs), used as-is (chroma-keyed and
+sliced into frames, never redrawn or recolored). [PERMISSION STATUS:
+pending — this line must read "used with permission" before any public
+release; until then the frames (HyperKasualTingle/ArtData.cs) stay out
+of the public repo and no package is submitted.]
+
+Voice: none in this build. A private playtest build splices a
+player-supplied voice clip; that is other-game audio, excluded here on
+purpose and never to be committed or packaged for the catalogue.
+
+Fan-made mod for Triforge. Not affiliated with Nintendo. No game data
+(ROM, graphics, music, maps, text) is included; Triforge plays from the
+player's own copy of the game.
+
+Tingle Tuner item art: original AI-generated image created for this
+mod (no Nintendo asset); baked into TunerArt.cs.
