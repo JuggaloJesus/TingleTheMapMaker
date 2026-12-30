@@ -17,10 +17,18 @@ internal sealed class Settings
     }
 
     // Debug summon ticker (default Off; button does nothing while Off).
+    // Owner-only: compiled out of the catalogue build (HK_CATALOGUE), so
+    // public players have no debug options at all; only Travis's private
+    // build carries them.
     public bool DebugSpawn
     {
+#if HK_CATALOGUE
+        get => false;
+        set { }
+#else
         get => _ctx.Settings.Get("debugSpawn", 0) == 1;
         set => _ctx.Settings.Set("debugSpawn", value ? 1 : 0);
+#endif
     }
 
     // Fog of war over the X-button world map (default On).

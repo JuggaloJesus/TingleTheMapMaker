@@ -36,14 +36,15 @@ dungeon map you do not have for **100 rupees**.
   aim reticle, indoors allowed, P1's arrows cannot pop P2. NPC
   encounters pause while joined. The 2P Tingle setting is a master
   switch (default On). 2P Tingle is controllable only after buying
-the Tingle Tuner from Tingle for 200 rupees — no debug bypass.
+  the Tingle Tuner from Tingle for 200 rupees — no debug bypass.
   Tuner art is an original AI-generated image made for this mod.
 - Achievements: *Spotted Tingle!* and hidden *Tingle Watcher* (10 spots).
 - Settings (in-game: Options → MODS tab → Tingle the Map Seller):
   Encounters Rare/Normal/Often; Map Fog On/Off; Story Spots On/Off;
   Store Theme Parchment/Dark; 2P Tingle Off/On; Bomb Cost
-  Free/5/10/20; 2P Keys Both/Numpad/IJKL; Debug Spawn ticker (default Off) +
-  rebindable "Spawn Tingle" control (G by default) for testing.
+  Free/5/10/20; 2P Keys Both/Numpad/IJKL. (Debug options are owner-only:
+  compiled out of this catalogue build entirely; only the author's
+  private build carries a Debug Spawn ticker and Spawn Tingle control.)
 
 This is the **catalogue build**: engine sounds only. A private playtest
 build adds spliced voice clips; that audio is other-game material and is

@@ -155,7 +155,9 @@ public sealed class HyperKasualTingleMod : Mod
             "Spot Tingle on 10 different flybys.", goal: 10, hidden: true,
             icon: ArtData.Balloon, frame: 4);
 
+#if !HK_CATALOGUE
         // Debug summon (gated by the Debug Spawn ticker, default Off).
+        // Owner-only: not registered in the catalogue build at all.
         // G is unused by the game's defaults (F1-F10 are save-state slots,
         // so no function key); controller left unbound, rebindable in
         // Options -> Controls -> Change buttons under this mod's name.
@@ -163,6 +165,7 @@ public sealed class HyperKasualTingleMod : Mod
             "Debug: summon a Tingle flyby now (only works while Debug Spawn is On in this mod's settings).",
             ControlInput.OfKey(Keys.G), null);
         spawnControl.Pressed.Subscribe(OnDebugSpawnPressed);
+#endif
 
         TingleType.LogSink = Log;
         // Route A (fallback + grounded flinch): every hit on Tingle is
@@ -211,9 +214,11 @@ public sealed class HyperKasualTingleMod : Mod
             .Choice("Encounters", new[] { "Rare", "Normal", "Often" },
                 () => _settings.Encounters, v => _settings.Encounters = v,
                 "How often Tingle drifts across the screen once you have the bow. Normal: about one screen in six, guaranteed within nine.")
+#if !HK_CATALOGUE
             .Choice("Debug Spawn", new[] { "Off", "On" },
                 () => _settings.DebugSpawn ? 1 : 0, v => _settings.DebugSpawn = v == 1,
                 "For testing: when On, pressing the Spawn Tingle control (G by default, rebind in Options -> Controls) summons a flyby immediately, ignoring encounter chance, cooldown and the bow. Debug flybys do not count toward achievements or the first-appearance guarantee.")
+#endif
             .Choice("Map Fog", new[] { "Off", "On" },
                 () => _settings.MapFog ? 1 : 0, v => _settings.MapFog = v == 1,
                 "The X-button world map is covered in fog where Link has not been; visiting a screen clears it, and buying a dungeon map from Tingle clears the fog around that dungeon.")

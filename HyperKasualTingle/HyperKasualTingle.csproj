@@ -13,6 +13,8 @@
     <AssemblyName>HyperKasualTingle</AssemblyName>
     <RootNamespace>HyperKasualTingle</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Public build: debug options are compiled out (owner-only). -->
+    <DefineConstants>$(DefineConstants);HK_CATALOGUE</DefineConstants>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <TriforgeApiDir Condition="'$(TriforgeApiDir)' == ''">..\..\..\..\triforge-qol\.upstream-build\src\Triforge.Api\bin\Release\net9.0\</TriforgeApiDir>
