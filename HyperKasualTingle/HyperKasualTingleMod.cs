@@ -26,7 +26,7 @@ public sealed class HyperKasualTingleMod : Mod
         "talk to him, and he will sell you any dungeon map you do not have for 100 rupees. " +
         "The world map is fogged until you explore it; his maps clear the fog around each dungeon. " +
         "Buy the Tingle Tuner from him and a second player can fly him on the same keyboard, dropping bombs. " +
-        "Sprite art by CuccoDominatePigs.";
+        "Tingle Sprite Art By CuccoDominatePigs.";
 
     public override void LoadServer(ModServer server) { }
 
