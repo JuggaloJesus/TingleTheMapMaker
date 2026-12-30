@@ -686,6 +686,11 @@ public sealed class HyperKasualTingleMod : Mod
             Note("2P Tingle is Off in Settings", 240);
             return;
         }
+        if (!TunerOwned)
+        {
+            Note("Buy the Tingle Tuner from Tingle first!", 300);
+            return;
+        }
         if (_p2Joined && _companion?.State != CompanionState.Leaving)
             StartCompanionLeave();
         else if (!_p2Joined)
@@ -776,16 +781,20 @@ public sealed class HyperKasualTingleMod : Mod
 
         if (playing) EnsureTunerItem();
         if (_tunerNoteCooldown > 0) _tunerNoteCooldown--;
-        // 2P is unlocked by owning the Tuner; Debug Spawn bypasses it for
-        // testing on other installs. Leaving is never gated: a P2 joined
-        // before upgrading (or via debug) stays until he leaves.
-        bool canJoin = TunerOwned || _settings.DebugSpawn;
+        // 2P Tingle is controllable ONLY after buying the Tingle Tuner
+        // from Tingle for 200 rupees (per-file flag). No debug bypass.
+        // Enforcement: a P2 joined on another save file (or before this
+        // rule) is removed until this file owns the Tuner.
+        bool canJoin = TunerOwned;
+        if (playing && !canJoin && (_p2Joined || _companion != null))
+        {
+            if (_companion != null) RemoveCompanion("Tingle Tuner not owned on this file");
+            _p2Joined = false;
+        }
         if (playing && !_joinHintShown && !_p2Joined && canJoin)
         {
             _joinHintShown = true;
-            Note(TunerOwned
-                ? "Use the Tingle Tuner (or Num-/N) for 2P Tingle"
-                : "2P Tingle (debug): press Num- or N to join", 300);
+            Note("Use the Tingle Tuner (or Num-/N) for 2P Tingle", 300);
         }
 
         // Join / leave toggle (only in play, so menus keep their keys).
@@ -800,7 +809,7 @@ public sealed class HyperKasualTingleMod : Mod
                 _tunerNoteCooldown = 300;
                 Game.Sound.PlayEffect(SoundEffect.Error);
                 Note("Buy the Tingle Tuner from Tingle first!", 300);
-                Log("2P join blocked: Tingle Tuner not owned (Debug Spawn bypasses)");
+                Log("2P join blocked: Tingle Tuner not owned");
             }
         }
 
